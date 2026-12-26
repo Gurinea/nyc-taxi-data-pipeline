@@ -1,0 +1,48 @@
+{
+  "project_name": "nyc_taxi_final",
+  "storage": {
+    "raw_uri": "s3a://${RAW_BUCKET}/raw/trips",
+    "work_uri": "s3a://${WORK_BUCKET}/pipeline",
+    "source_manifest_uri": "s3a://${RAW_BUCKET}/raw/manifest.json",
+    "zone_lookup_uri": "s3a://${RAW_BUCKET}/raw/reference/taxi_zone_lookup.csv",
+    "zone_adjacency_uri": "s3a://${RAW_BUCKET}/raw/reference/taxi_zone_adjacency.csv",
+    "ddl_uri": "s3a://${WORK_BUCKET}/code/sql/ddl/*.sql"
+  },
+  "quality": {
+    "min_year": 2009,
+    "max_year": 2016,
+    "max_rejected_ratio": 0.10,
+    "max_duration_hours": 24.0,
+    "max_distance_miles": 200.0,
+    "max_speed_mph": 100.0,
+    "min_passenger_count": 1,
+    "max_passenger_count": 8,
+    "require_passenger_count": false
+  },
+  "analytics": {
+    "short_trip_max_miles": 2.0,
+    "long_trip_min_miles": 10.0,
+    "nearby_zone_max_km": 2.0,
+    "rideshare_window_minutes": 15,
+    "potential_share": 0.05,
+    "acceptance_share": 0.30,
+    "group_discount_usd": 5.0,
+    "individual_surcharge_usd": 2.0,
+    "savings_scenarios_usd": [5.0, 10.0, 15.0]
+  },
+  "spark": {
+    "expected_full_file_count": 800,
+    "sample_file_count": 8,
+    "shuffle_partitions": 800,
+    "output_partitions": 192
+  },
+  "clickhouse": {
+    "host": "${CLICKHOUSE_HOST}",
+    "port": 8443,
+    "database": "nyc_taxi",
+    "user": "nyc_taxi_writer",
+    "secret_id": "${CLICKHOUSE_SECRET_ID}",
+    "secure": true,
+    "batch_size": 5000
+  }
+}
